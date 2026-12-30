@@ -1,0 +1,58 @@
+rptadv-portaudio-alsa-adapter (0.2.0~alpha6-1) unstable; urgency=medium
+
+  * License the project under GPL version 2 or later.
+  * Publish checksummed package and source manifests for the SD image.
+
+ -- Codex <codex@users.noreply.github.com>  Fri, 04 Dec 2026 13:48:25 +0000
+
+rptadv-portaudio-alsa-adapter (0.2.0~alpha5-1) unstable; urgency=medium
+
+  * Append an ABI-2 timed transmit constructor with backend callback estimates.
+  * Preserve SONAME 2; timing uncertainty remains explicitly unbounded.
+
+ -- codex <codex@localhost>  Thu, 12 Nov 2026 00:00:00 +0000
+
+rptadv-portaudio-alsa-adapter (0.2.0~alpha4-1) unstable; urgency=medium
+
+  * Resolve exact raw ALSA audio endpoints without requiring USB identity.
+  * Keep ABI and SONAME 2; append an optional complete descriptor tail.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Thu, 05 Nov 2026 18:00:00 -0600
+
+rptadv-portaudio-alsa-adapter (0.2.0~alpha3-1) unstable; urgency=medium
+
+  * Add optional, independent PortAudio capture and playback buffer requests
+    to ABI 2, retaining default-low buffering for callers using older structure
+    sizes.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Wed, 23 Sep 2026 16:06:00 -0500
+
+rptadv-portaudio-alsa-adapter (0.2.0~alpha2-1) unstable; urgency=medium
+
+  * Release 0.2.0-alpha.2.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Sat, 19 Sep 2026 09:00:00 -0500
+
+rptadv-portaudio-alsa-adapter (0.2.0~alpha1-1) unstable; urgency=medium
+
+  * Publish ABI 2 with independent receive and transmit worker callbacks.
+  * Remove the adapter capture ring and shared-ring dependency.
+  * Make callback priority elevation best effort and report the inherited
+    scheduling of each worker.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Mon, 14 Sep 2026 12:00:00 -0500
+
+rptadv-portaudio-alsa-adapter (0.1.0~alpha2-1) unstable; urgency=medium
+
+  * Publish the tested independent capture/playback callback milestone.
+  * Dynamically link the released F32 rate-adjusting PCM ring.
+  * Preserve ABI 1 while extending USB selection, CM119 mixer control,
+    stream timing, and bounded capture diagnostics.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Sun, 13 Sep 2026 16:00:00 -0500
+
+rptadv-portaudio-alsa-adapter (0.1.0~alpha1-1) unstable; urgency=medium
+
+  * Establish source-package scaffolding for the first ABI-major release.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Sat, 12 Sep 2026 09:00:00 -0500
