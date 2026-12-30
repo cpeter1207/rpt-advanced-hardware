@@ -1,3 +1,9 @@
+librptadvremote (0.1.0~alpha2-2) unstable; urgency=medium
+
+  * Release from the grouped hardware repository.
+
+ -- RPT Advanced Maintainers <cpeter1207@users.noreply.github.com>  Wed, 30 Dec 2026 16:00:00 -0600
+
 librptadvremote (0.1.0~alpha2-1) unstable; urgency=medium
 
   * License project-owned source under GPL-2.0-or-later.

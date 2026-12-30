@@ -4,7 +4,7 @@ Priority: optional
 Maintainer: Chris Peterson <cpeter1207@users.noreply.github.com>
 Build-Depends: cargo (>= 1.87), debhelper-compat (= 13), librptadvctcss-dev (>= 0.1.0~alpha2-1), librptadvdcs-dev (>= 0.1.0~alpha1-1), librptadvsquelch-dev (>= 0.1.0~alpha2-1), librptadv-samplerate-adapter-dev (>= 0.2.0~alpha2-1), pkg-config, rustc (>= 1.87)
 Standards-Version: 4.7.2
-Homepage: https://github.com/cpeter1207/librptadvradio
+Homepage: https://github.com/cpeter1207/rpt-advanced-hardware/tree/main/components/librptadvradio
 Rules-Requires-Root: no
 
 Package: librptadvradio5

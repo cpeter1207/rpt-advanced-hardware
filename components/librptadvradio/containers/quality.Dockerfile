@@ -39,7 +39,7 @@ RUN rustup toolchain install "${RUST_STABLE}" --profile minimal --component clip
 RUN DEBIAN_FRONTEND=noninteractive apt-get update && \
 	DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends gnupg && \
 	curl -fL --proto '=https' --tlsv1.2 \
-		https://cpeter1207.github.io/USBRadioPlus/usbradioplus-archive-keyring.gpg \
+		https://raw.githubusercontent.com/cpeter1207/USBRadioPlus/84d18a9834d4d6d86047fbf29ccaeba91dbe4332/usbradioplus-archive-keyring.gpg \
 		-o /tmp/usbradioplus-archive-keyring.gpg && \
 	fingerprint=$(gpg --batch --quiet --show-keys --with-colons \
 		/tmp/usbradioplus-archive-keyring.gpg | awk -F: '$1 == "fpr" { print $10; exit }') && \
@@ -47,14 +47,14 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get update && \
 	install -d -m 0755 /etc/apt/keyrings && \
 	install -m 0644 /tmp/usbradioplus-archive-keyring.gpg /etc/apt/keyrings/usbradioplus.gpg && \
 	rm -f /tmp/usbradioplus-archive-keyring.gpg && \
-	printf 'deb [signed-by=/etc/apt/keyrings/usbradioplus.gpg] https://cpeter1207.github.io/USBRadioPlus trixie main\n' \
+	printf 'deb [signed-by=/etc/apt/keyrings/usbradioplus.gpg] https://raw.githubusercontent.com/cpeter1207/USBRadioPlus/84d18a9834d4d6d86047fbf29ccaeba91dbe4332 trixie main\n' \
 		> /etc/apt/sources.list.d/usbradioplus.list && \
 	apt-get update && \
 	DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-		librptadvsquelch2=0.1.0~alpha3-1 librptadvsquelch-dev=0.1.0~alpha3-1 \
-		librptadvctcss2=0.1.0~alpha3-1 librptadvctcss-dev=0.1.0~alpha3-1 \
-		librptadvdcs1=0.1.0~alpha2-1 librptadvdcs-dev=0.1.0~alpha2-1 \
-		librptadv-samplerate-adapter2=0.2.0~alpha4-1 librptadv-samplerate-adapter-dev=0.2.0~alpha4-1 && \
+		librptadvsquelch2=0.1.0~alpha3-2 librptadvsquelch-dev=0.1.0~alpha3-2 \
+		librptadvctcss2=0.1.0~alpha3-2 librptadvctcss-dev=0.1.0~alpha3-2 \
+		librptadvdcs1=0.1.0~alpha2-2 librptadvdcs-dev=0.1.0~alpha2-2 \
+		librptadv-samplerate-adapter2=0.2.0~alpha4-2 librptadv-samplerate-adapter-dev=0.2.0~alpha4-2 && \
 	rm -rf /var/lib/apt/lists/*
 
 # Real Debian compiler packages satisfy native packaging dependencies; rustup
