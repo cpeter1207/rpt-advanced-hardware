@@ -1,0 +1,118 @@
+librptadvradio (0.1.0~alpha17-1) UNRELEASED; urgency=medium
+
+  * Hold RF programme until physical key confirmation even when the
+    transmitter has no configured settle delay. Preserve speaker-only audio.
+  * Verify the native suite once per architecture and retain AMD64 coverage
+    evidence for independent verification.
+
+ -- rpt_advanced maintainers <rptadv@localhost>  Tue, 22 Dec 2026 02:00:00 +0000
+
+librptadvradio (0.1.0~alpha16-1) UNRELEASED; urgency=medium
+
+  * Allow TX programme to bypass settling after a short physical unkey.
+  * Append the optional settle grace setting to the ABI 5 session configuration.
+
+ -- rpt_advanced maintainers <rptadv@localhost>  Sat, 12 Dec 2026 13:00:00 -0600
+
+librptadvradio (0.1.0~alpha15-1) UNRELEASED; urgency=medium
+
+  * Preserve transmit telemetry timing and catch up live voice at the native clock.
+
+ -- rpt_advanced maintainers <rptadv@localhost>  Thu, 03 Dec 2026 12:00:00 -0600
+
+librptadvradio (0.1.0~alpha14-1) UNRELEASED; urgency=medium
+
+  * Add the ABI 5 speaker output route for admitted programme while RF PTT is
+    idle. Preserve per-channel headroom and existing keyed output routes.
+
+ -- codex <codex@localhost>  Sat, 28 Nov 2026 18:40:00 +0000
+
+librptadvradio (0.1.0~alpha13-1) UNRELEASED; urgency=medium
+
+  * Expose the external-tone qualification feature in the sized ABI 5 descriptor.
+
+ -- codex <codex@localhost>  Fri, 20 Nov 2026 23:00:00 -0600
+
+librptadvradio (0.1.0~alpha12-1) UNRELEASED; urgency=medium
+
+  * Append per-source score/onset setup to the existing ABI 5 descriptor.
+  * Keep radio and legacy speech defaults at threshold 0.5 and one frame.
+  * Preserve SONAME 5, dynamic providers and caller-owned programme retention.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Sat, 14 Nov 2026 12:00:00 +0000
+
+librptadvradio (0.1.0~alpha11-1) unstable; urgency=medium
+
+  * Expose prepared shared Earshot analysis through an optional ABI5 tail.
+  * Support source-rate mono analysis while retaining local 48 kHz behavior.
+  * Preserve caller-owned admission, hangtime, keying and programme processing.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Mon, 09 Nov 2026 12:00:00 -0600
+
+librptadvradio (0.1.0~alpha10-1) unstable; urgency=medium
+
+  * Add Earshot local receive speech qualification with Off, Kerchunk and On.
+  * Radio descriptor ABI/SONAME 5: raw-versus-admitted receive metadata.
+  * Reuse released samplerate ABI2 and the existing receive delay storage.
+  * Only the radio library requires Rust >=1.87.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Fri, 06 Nov 2026 18:00:00 -0600
+
+librptadvradio (0.1.0~alpha9-1) unstable; urgency=medium
+
+  * Accept independent external carrier snapshots and an explicit open carrier.
+  * Keep radio ABI 4 and the existing receive-input record layout.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Thu, 05 Nov 2026 17:30:00 -0600
+
+librptadvradio (0.1.0~alpha8-1) unstable; urgency=medium
+
+  * Adopt released squelch and CTCSS ABI 2 status/out-handle contracts.
+  * Keep the radio public ABI at 4 and DCS dependency at ABI 1.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Mon, 12 Oct 2026 14:00:00 -0500
+
+librptadvradio (0.1.0~alpha7-1) unstable; urgency=medium
+
+  * Integrate the released squelch, CTCSS and DCS shared libraries.
+  * Build the quality image with their signed repository packages.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Mon, 12 Oct 2026 12:28:00 -0500
+
+librptadvradio (0.1.0~alpha6-1) unstable; urgency=medium
+
+  * Preserve receive and transmit state during prepared radio updates.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Thu, 08 Oct 2026 05:54:36 -0500
+
+librptadvradio (0.1.0~alpha5-1) unstable; urgency=medium
+
+  * Release 0.1.0-alpha.5.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Sat, 19 Sep 2026 09:00:00 -0500
+
+librptadvradio (0.1.0~alpha4-1) unstable; urgency=medium
+
+  * Add the prepared 55 Hz CTCSS-tail notch port to ABI 4.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Wed, 16 Sep 2026 00:00:00 +0000
+
+librptadvradio (0.1.0~alpha3-1) unstable; urgency=medium
+
+  * Replace granular ABI 2 operations with a complete prepared session.
+  * Publish independent variable-frame receive and transmit callbacks.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Mon, 14 Sep 2026 00:00:00 +0000
+
+librptadvradio (0.1.0~alpha2-1) unstable; urgency=medium
+
+  * Remove unused native repeat and parrot operations from the initial alpha.
+  * Publish descriptor ABI 2 with SONAME 2 and the matching runtime package.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Sun, 13 Sep 2026 00:00:00 +0000
+
+librptadvradio (0.1.0~alpha1-1) unstable; urgency=medium
+
+  * Initial portable radio-core ABI package.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Sat, 12 Sep 2026 00:00:00 +0000
