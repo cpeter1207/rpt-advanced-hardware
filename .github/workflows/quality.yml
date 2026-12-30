@@ -1,0 +1,10 @@
+name: Required quality
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  libraries:
+    uses: cpeter1207/rptadv-shared-library-workflows/.github/workflows/component-quality.yml@3ea25784a8e6a2da7ab58d0c51436982d385c4dc
+    with:
+      root: components
+      standard-debian: true
