@@ -11,6 +11,6 @@ permissions:
 
 jobs:
   documentation:
-    uses: cpeter1207/rptadv-portaudio-alsa-adapter-workflows/.github/workflows/documentation.yml@main
+    uses: cpeter1207/rptadv-shared-library-workflows/.github/workflows/portaudio-documentation.yml@6a25fe3f15eafae61a7deba6fe32a102e0d826ce
     with:
       code_ref: ${{ github.sha }}
