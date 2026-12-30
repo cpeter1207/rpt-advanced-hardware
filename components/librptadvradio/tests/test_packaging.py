@@ -15,8 +15,8 @@ class PackagingContracts(unittest.TestCase):
     def test_quality_image_uses_published_samplerate_abi2_pin(self):
         image = (ROOT / "containers/quality.Dockerfile").read_text()
         for package in ("librptadv-samplerate-adapter2", "librptadv-samplerate-adapter-dev"):
-            self.assertIn(package + "=0.2.0~alpha4-1", image)
-        self.assertIn("samplerate at `0.2.0~alpha4-1`", (ROOT / "QUALITY.md").read_text())
+            self.assertIn(package + "=0.2.0~alpha4-2", image)
+        self.assertIn("samplerate at `0.2.0~alpha4-2`", (ROOT / "QUALITY.md").read_text())
 
     def test_single_native_qualification_and_report_reuse(self):
         makefile = (ROOT / "Makefile").read_text()
@@ -66,7 +66,7 @@ class PackagingContracts(unittest.TestCase):
         self.assertEqual((ROOT / "debian/librptadvradio5.install").read_text().strip(),
                          "usr/lib/*/librptadvradio.so.5*\nusr/share/doc/librptadvradio5/copyright")
         self.assertTrue((ROOT / "debian/changelog").read_text().startswith(
-            "librptadvradio (0.1.0~alpha17-1)"))
+            "librptadvradio (0.1.0~alpha17-2)"))
 
     def test_released_squelch_is_a_resolved_dynamic_dependency(self):
         subprocess.run(["make", "all"], cwd=ROOT, check=True,
