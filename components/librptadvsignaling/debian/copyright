@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: librptadvsignaling
-Source: https://github.com/cpeter1207/librptadvsignaling
+Source: https://github.com/cpeter1207/rpt-advanced-hardware/tree/main/components/librptadvsignaling
 
 Files: *
 Copyright: 2026 Chris Peterson

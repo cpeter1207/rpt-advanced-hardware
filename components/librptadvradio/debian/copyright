@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: librptadvradio
-Source: https://github.com/cpeter1207/librptadvradio
+Source: https://github.com/cpeter1207/rpt-advanced-hardware/tree/main/components/librptadvradio
 
 Files: *
 Copyright: 2026 Chris Peterson
