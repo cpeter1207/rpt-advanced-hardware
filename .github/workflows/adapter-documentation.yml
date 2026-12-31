@@ -12,7 +12,7 @@ permissions:
   id-token: write
 jobs:
   documentation:
-    uses: cpeter1207/rptadv-shared-library-workflows/.github/workflows/adapter-documentation.yml@6a96ae8405373e5380a2fd0c46c0211ce2a55e3e
+    uses: cpeter1207/rptadv-shared-library-workflows/.github/workflows/adapter-documentation.yml@f349b95d8b34d7049a3665b16616aae00eac589c
     with:
       code_ref: ${{ github.sha }}
       component: rptadv-portaudio-alsa-adapter
