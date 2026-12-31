@@ -4,7 +4,7 @@ Priority: optional
 Maintainer: Chris Peterson <cpeter1207@users.noreply.github.com>
 Build-Depends: cargo, debhelper-compat (= 13), libasound2-dev, pkg-config, portaudio19-dev, rustc
 Standards-Version: 4.7.2
-Homepage: https://github.com/cpeter1207/rptadv-portaudio-alsa-adapter
+Homepage: https://github.com/cpeter1207/rpt-advanced-hardware/tree/main/components/rptadv-portaudio-alsa-adapter
 Rules-Requires-Root: no
 
 Package: librptadv-portaudio-alsa-adapter2

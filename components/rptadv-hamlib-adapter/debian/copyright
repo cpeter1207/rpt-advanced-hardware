@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: rptadv-hamlib-adapter
-Source: https://github.com/cpeter1207/rptadv-hamlib-adapter
+Source: https://github.com/cpeter1207/rpt-advanced-hardware/tree/main/components/rptadv-hamlib-adapter
 
 Files: *
 Copyright: 2026 Chris Peterson

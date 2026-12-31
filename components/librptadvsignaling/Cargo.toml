@@ -5,7 +5,7 @@ edition = "2024"
 rust-version = "1.85"
 license = "GPL-2.0-or-later"
 description = "Portable GPIO and parallel signaling ABI for rpt_advanced"
-repository = "https://github.com/cpeter1207/librptadvsignaling"
+repository = "https://github.com/cpeter1207/rpt-advanced-hardware"
 publish = false
 
 [lib]

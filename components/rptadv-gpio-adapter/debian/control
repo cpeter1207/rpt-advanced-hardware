@@ -4,7 +4,7 @@ Priority: optional
 Maintainer: Chris Peterson <cpeter1207@users.noreply.github.com>
 Build-Depends: cargo, debhelper-compat (= 13), librptadvsignaling-dev (>= 0.1.0~alpha1-1), libusb-1.0-0-dev, pkg-config, rustc
 Standards-Version: 4.7.2
-Homepage: https://github.com/cpeter1207/rptadv-gpio-adapter
+Homepage: https://github.com/cpeter1207/rpt-advanced-hardware/tree/main/components/rptadv-gpio-adapter
 Rules-Requires-Root: no
 
 Package: librptadv-gpio-adapter1

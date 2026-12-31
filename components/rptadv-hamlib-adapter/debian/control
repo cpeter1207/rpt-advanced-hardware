@@ -4,7 +4,7 @@ Priority: optional
 Maintainer: Chris Peterson <cpeter1207@users.noreply.github.com>
 Build-Depends: cargo (>= 1.85), debhelper-compat (= 13), libclang-dev, libhamlib-dev (>= 4.6.2), pkg-config, rustc (>= 1.85)
 Standards-Version: 4.7.2
-Homepage: https://github.com/cpeter1207/rptadv-hamlib-adapter
+Homepage: https://github.com/cpeter1207/rpt-advanced-hardware/tree/main/components/rptadv-hamlib-adapter
 Rules-Requires-Root: no
 
 Package: librptadv-hamlib-adapter1
