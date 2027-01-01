@@ -36,11 +36,11 @@ class PackagingContracts(unittest.TestCase):
     def test_candidate_version_and_abi_identifiers_match(self):
         manifest = tomllib.loads((ROOT / "Cargo.toml").read_text())
         lock = tomllib.loads((ROOT / "Cargo.lock").read_text())
-        self.assertEqual(manifest["package"]["version"], "0.1.0-alpha.17")
+        self.assertEqual(manifest["package"]["version"], "0.1.0-alpha.18")
         self.assertEqual(next(package for package in lock["package"] if package["name"] == manifest["package"]["name"])["version"], manifest["package"]["version"])
         self.assertEqual(manifest["lib"]["crate-type"], ["cdylib"])
         makefile = (ROOT / "Makefile").read_text()
-        self.assertIn("PACKAGE_VERSION ?= 0.1.0-alpha.17", makefile)
+        self.assertIn("PACKAGE_VERSION ?= 0.1.0-alpha.18", makefile)
         self.assertIn("SOVERSION := 5", makefile)
         self.assertIn("libstd-", makefile)
         header = (ROOT / "include/rptadvradio/rptadvradio.h").read_text()
@@ -66,7 +66,7 @@ class PackagingContracts(unittest.TestCase):
         self.assertEqual((ROOT / "debian/librptadvradio5.install").read_text().strip(),
                          "usr/lib/*/librptadvradio.so.5*\nusr/share/doc/librptadvradio5/copyright")
         self.assertTrue((ROOT / "debian/changelog").read_text().startswith(
-            "librptadvradio (0.1.0~alpha17-2)"))
+            "librptadvradio (0.1.0~alpha18-1)"))
 
     def test_released_squelch_is_a_resolved_dynamic_dependency(self):
         subprocess.run(["make", "all"], cwd=ROOT, check=True,
