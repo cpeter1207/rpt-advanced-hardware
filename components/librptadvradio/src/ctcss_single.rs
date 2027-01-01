@@ -292,6 +292,17 @@ mod tests {
     }
 
     #[test]
+    fn one_twenty_ms_burst_cannot_qualify_in_a_long_window() {
+        let mut detector = SingleTone::new(1 << 11).unwrap();
+        let burst: [f32; STEP] =
+            std::array::from_fn(|i| (0.03 * (TAU * 100.0 * i as f64 / RATE).sin()) as f32);
+        for block in 0..32 {
+            let input = if block == 12 { burst } else { [0.0; STEP] };
+            assert_eq!(detector.observe(&input, true, GAIN_36_DB_Q8), -1);
+        }
+    }
+
+    #[test]
     fn gain_update_admits_weak_tone_and_carrier_loss_resets_it() {
         assert!(SingleTone::new(0).is_none());
         assert!(SingleTone::new(3).is_none());

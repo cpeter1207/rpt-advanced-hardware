@@ -212,6 +212,35 @@ struct FrontendControls {
     noise_squelch: bool,
 }
 
+// Native frames keep the thresholds independent of callback size. The
+// comparator already has a variable weak-signal tail. Bridge short losses
+// even when the strong-signal defeat has discharged that tail.
+#[derive(Default)]
+struct NoiseGate {
+    open: bool,
+    consecutive: u32,
+}
+
+impl NoiseGate {
+    fn advance(&mut self, detected: bool) -> bool {
+        if detected == self.open {
+            self.consecutive = 0;
+        } else {
+            self.consecutive += 1;
+            let required = if self.open {
+                timer::NATIVE_SAMPLE_RATE_HZ / 25
+            } else {
+                timer::NATIVE_SAMPLE_RATE_HZ / 50 + 1
+            };
+            if self.consecutive >= required {
+                self.open = detected;
+                self.consecutive = 0;
+            }
+        }
+        self.open
+    }
+}
+
 /// Preallocated, callback-owned native receiver pipeline.
 ///
 /// The type is deliberately independent of Asterisk and hardware adapters.
@@ -250,6 +279,7 @@ pub struct ReceivePath {
     native_work: Vec<f32>,
     baseband: Vec<f32>,
     carrier_gate: Vec<u8>,
+    noise_gate: NoiseGate,
     lsd: Vec<f32>,
     centered: Vec<f32>,
     limited: Vec<f32>,
@@ -406,6 +436,7 @@ impl ReceivePath {
             native_work: vec![0.0; native_samples],
             baseband: vec![0.0; baseband_capacity],
             carrier_gate: vec![0; maximum_native_frames],
+            noise_gate: NoiseGate::default(),
             lsd: vec![0.0; baseband_capacity],
             centered: vec![0.0; baseband_capacity],
             limited: vec![0.0; baseband_capacity],
@@ -581,6 +612,11 @@ impl ReceivePath {
             })
         };
         let frontend = frontend?;
+        if self.frontend_controls.noise_squelch {
+            for gate in &mut self.carrier_gate[..native_frame_count] {
+                *gate = u8::from(self.noise_gate.advance(*gate != 0));
+            }
+        }
         let baseband_count = frontend.baseband_output_count as usize;
         self.last_native_count = native_frame_count;
         self.last_baseband_count = baseband_count;
@@ -624,6 +660,8 @@ impl ReceivePath {
 
         let carrier_detect = if let Some(vox) = self.vox_config {
             self.advance_vox_hold(vox, baseband_count, native_frame_count_u32)?
+        } else if self.frontend_controls.noise_squelch {
+            self.noise_gate.open
         } else {
             self.frontend_state.comparator_output == 0
         };
@@ -1518,6 +1556,27 @@ mod tests {
     }
 
     #[test]
+    fn noise_gate_rejects_short_carriers_and_bridges_flutter() {
+        let mut gate = super::NoiseGate::default();
+        for _ in 0..960 {
+            assert!(!gate.advance(true));
+        }
+        assert!(!gate.advance(false));
+        for _ in 0..960 {
+            assert!(!gate.advance(true));
+        }
+        assert!(gate.advance(true));
+        for _ in 0..1919 {
+            assert!(gate.advance(false));
+        }
+        assert!(gate.advance(true));
+        for _ in 0..1919 {
+            assert!(gate.advance(false));
+        }
+        assert!(!gate.advance(false));
+    }
+
+    #[test]
     fn shared_squelch_matches_baseline_for_irregular_partitions() {
         let partitions = [
             vec![1; 960],
@@ -1529,26 +1588,13 @@ mod tests {
         for blocks in partitions {
             let mut path = ReceivePath::new(deployed_oracle_configuration(0)).expect("path");
             let capture = process_deployed_oracle(&mut path, &blocks);
-            let gate_hash = capture
-                .gates
-                .iter()
-                .fold(0xcbf2_9ce4_8422_2325_u64, |hash, gate| {
-                    (hash ^ u64::from(*gate)).wrapping_mul(0x0000_0100_0000_01b3)
-                });
+            // The first 480 frames settle the comparator. A 20 ms burst after
+            // settling is still closed, including across split callbacks.
             assert_eq!(
-                gate_hash,
-                7_876_329_024_134_177_093,
-                "partition count {}",
-                blocks.len()
+                capture.gates.iter().position(|&gate| gate != 0),
+                Some(1_440)
             );
-            assert_eq!(
-                capture
-                    .gates
-                    .iter()
-                    .map(|gate| u32::from(*gate))
-                    .sum::<u32>(),
-                45_600
-            );
+            assert!(capture.gates[1_440..].iter().all(|&gate| gate == 1));
             if let Some(prior) = &expected {
                 assert_eq!(&capture, prior, "partition count {}", blocks.len());
             } else {
